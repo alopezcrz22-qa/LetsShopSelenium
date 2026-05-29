@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite parallel="tests" name="All Test Suite">
+
+<groups>
+    <run>
+        <include name="PurchaseJSON"/>
+    </run>
+    </groups>
+
+<!-- Si queremos ejecutar un grupo de tests en especifico, lo podemos hacer con la etiqueta groups -->
+
+    <!-- Es recomendable separar nuestros tests por funcionalidades
+    <test  verbose="2" preserve-order="true" name="Happy Path Base Test" >
+        <classes>
+            <class name="Tests.HappyPathBaseTest">
+                Que tests vamos a ejecutar
+                <methods>
+                    <include name="submitOrder"/>
+                </methods>
+            </class>
+        </classes>
+     </test>
+     -->
+    </suite>

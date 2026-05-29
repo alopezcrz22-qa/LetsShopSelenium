@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>allanacademy</groupId>
+    <artifactId>LetsShopSelenium</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.44.0</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.testng/testng -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.12.0</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!--Convert JSON to Java Object and vice versa-->
+        <!-- Source: https://mvnrepository.com/artifact/tools.jackson.core/jackson-databind -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>3.1.3</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!--Sirve para obtener capturas y leer datos de archivos -->
+        <!-- Source: https://mvnrepository.com/artifact/commons-io/commons-io -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.22.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+
+        <!-- Source: https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.20.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+
+        <!--Sirve para generar reportes-->
+        <!-- Source: https://mvnrepository.com/artifact/com.aventstack/extentreports -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>5.1.2</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
+
+
+
+    <!-- Uso de perfiles sirven para gestionar diferentes configuraciones o casos de construcción -->
+    <!--Importate para ejecutar los tests en la terminal del proyecto : mvn test -PTRegression-->
+    <!--Importate para ejecutar los tests en jenkins del proyecto : -->
+    <profiles>
+        <!--Perfil para pruebas de regresión -->
+        <profile>
+            <id>TRegression</id>
+            <!--Inicio del perfil en el cual se configura el plugin de surefire para ejecutar los tests de TestNG con el archivo testng.xml -->
+            <!--Google: https://maven.apache.org/surefire/maven-surefire-plugin/examples/testng.html -->
+            <build>
+                <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.5.6</version>
+                    <configuration>
+                        <suiteXmlFiles>
+                            <!-- Cual es el archivo de TestNG que se va a ejecutar y pertenecer al perfil "TRegression" -->
+                            <suiteXmlFile>testng.xml</suiteXmlFile>
+                        </suiteXmlFiles>
+                    </configuration>
+                </plugin>
+            </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
+
+        <!--Se debe crear un perfil por cada suite de TestNG que se quiera ejecutar, esto es para tener una mejor gestion de los casos de pruebas y poder ejecutar cada suite por separado -->
+        <!--Perfil para pruebas de Error Validations-->
+        <profile>
+            <id>TErrorValidations</id>
+            <!--Inicio del perfil en el cual se configura el plugin de surefire para ejecutar los tests de TestNG con el archivo testng.xml -->
+            <!--Google: https://maven.apache.org/surefire/maven-surefire-plugin/examples/testng.html -->
+            <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>org.apache.maven.plugins</groupId>
+                            <artifactId>maven-surefire-plugin</artifactId>
+                            <version>3.5.6</version>
+                            <configuration>
+                                <suiteXmlFiles>
+                                    <!-- Cual es el archivo de TestNG que se va a ejecutar y pertenecer al perfil "TErrorValidations" -->
+                                    <suiteXmlFile>error_validations.xml</suiteXmlFile>
+                                </suiteXmlFiles>
+                            </configuration>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
+
+        <!--Se debe crear un perfil por cada suite de TestNG que se quiera ejecutar, esto es para tener una mejor gestion de los casos de pruebas y poder ejecutar cada suite por separado -->
+        <!--Perfil para pruebas de Error Validations-->
+        <profile>
+            <id>TPurchaseJSON</id>
+            <!--Inicio del perfil en el cual se configura el plugin de surefire para ejecutar los tests de TestNG con el archivo testng.xml -->
+            <!--Google: https://maven.apache.org/surefire/maven-surefire-plugin/examples/testng.html -->
+            <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>org.apache.maven.plugins</groupId>
+                            <artifactId>maven-surefire-plugin</artifactId>
+                            <version>3.5.6</version>
+                            <configuration>
+                                <suiteXmlFiles>
+                                    <!-- Cual es el archivo de TestNG que se va a ejecutar y pertenecer al perfil "TPurchaseJSON" -->
+                                    <suiteXmlFile>purchase_json.xml</suiteXmlFile>
+                                </suiteXmlFiles>
+                            </configuration>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
+    </profiles>
+
+</project>

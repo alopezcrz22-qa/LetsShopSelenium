@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!-- parallel="tests" significa que se ejecutaran los tests en paralelo al mismo tiempo -->
+<suite parallel="tests" name="All Test Suite">
+
+<!-- Para agregar un listener a nivel de suite, se hace de la siguiente manera -->
+    <listeners>
+        <listener class-name="TestComponents.Listeners"/>
+    </listeners>
+
+    <!-- Es recomendable separar nuestros tests por funcionalidades -->
+    <test  verbose="2" preserve-order="true" name="Happy Path Base Test" >
+        <classes>
+            <class name="Tests.HappyPathBaseTest">
+                <!--Que tests vamos a ejecutar -->
+                <methods>
+                    <include name="submitOrder"/>
+                </methods>
+            </class>
+        </classes>
+     </test>
+
+    <!-- Es recomendable separar nuestros tests por funcionalidades -->
+    <test  verbose="2" preserve-order="true" name="Error Validation" >
+        <classes>
+            <class name="TestRandom.errorValidations">
+                <!--Que tests vamos a ejecutar -->
+                <methods>
+                    <include name="LoginErrorValidation"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+
+
+</suite>
